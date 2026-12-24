@@ -23,12 +23,14 @@ npm run build
 > akan error `ViteManifestNotFoundException`. Untuk pengembangan dengan
 > hot-reload, jalankan `npm run dev` sebagai gantinya.
 
-Email (verifikasi, undangan, atur ulang kata sandi) dikirim lewat queue,
-jadi jalankan worker-nya juga:
-
-```bash
-php artisan queue:work
-```
+Email (verifikasi, undangan, atur ulang kata sandi) secara default memakai
+mailer `log` dan queue `sync` untuk lokal: isi email beserta tautan
+konfirmasinya ditulis ke `storage/logs/laravel.log` dan langsung muncul
+tanpa queue worker. Untuk melihat email di inbox lokal, pakai Mailpit
+(UI di http://localhost:8025) dan ubah `MAIL_MAILER=smtp`,
+`MAIL_PORT=1025` di `.env`. Di production, isi kredensial SMTP layanan
+email sungguhan (Resend/SES/Mailgun) dan ganti `QUEUE_CONNECTION=database`
+lalu jalankan `php artisan queue:work`.
 
 Akun demo dari seeder (kata sandi `kata-sandi-demo-uturn`):
 `manajer@contoh.id`, `gitaris@contoh.id`, `finance@contoh.id`.
