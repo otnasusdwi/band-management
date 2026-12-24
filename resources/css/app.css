@@ -4,6 +4,10 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
+    --color-uturn-bg: #161718;
+    --color-uturn-panel: #222327;
+    --color-uturn-text: #f7f7f7;
+    --color-uturn-accent: #ff8533;
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
