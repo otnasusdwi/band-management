@@ -1,3 +1,46 @@
+# uturn — Band Management
+
+Aplikasi manajemen band multi-tenant: satu manajemen menaungi banyak band,
+dengan peran Manajer, Personel, dan Finance. Dibangun dengan Laravel,
+PostgreSQL, Blade, dan Tailwind CSS (Vite).
+
+## Menjalankan di lokal
+
+Prasyarat: PHP 8.3+, Composer, Node.js, dan PostgreSQL.
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+# Sesuaikan DB_* di .env, lalu buat database band_management dan band_management_test
+php artisan migrate --seed
+npm install
+npm run build
+```
+
+> **Penting:** `npm install` dan `npm run build` wajib dijalankan setelah
+> clone/pull. Tanpa itu, `public/build/manifest.json` tidak ada dan halaman
+> akan error `ViteManifestNotFoundException`. Untuk pengembangan dengan
+> hot-reload, jalankan `npm run dev` sebagai gantinya.
+
+Email (verifikasi, undangan, atur ulang kata sandi) dikirim lewat queue,
+jadi jalankan worker-nya juga:
+
+```bash
+php artisan queue:work
+```
+
+Akun demo dari seeder (kata sandi `kata-sandi-demo-uturn`):
+`manajer@contoh.id`, `gitaris@contoh.id`, `finance@contoh.id`.
+
+## Test
+
+```bash
+php artisan test
+```
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
